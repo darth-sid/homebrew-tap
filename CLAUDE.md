@@ -36,7 +36,7 @@ Start after the tool's repo has pushed its first tag.
      desc "One line"
      homepage "https://github.com/darth-sid/<repo>"
      url "https://github.com/darth-sid/<repo>/archive/refs/tags/v0.1.0.tar.gz"
-     sha256 "<from step 1>"
+     sha256 "0000000000000000000000000000000000000000000000000000000000000000" # from step 1
      license "MIT"
      head "https://github.com/darth-sid/<repo>.git", branch: "main"
 
