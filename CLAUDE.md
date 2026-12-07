@@ -6,7 +6,7 @@ and published by CI. Reference: https://docs.brew.sh/How-to-Create-and-Maintain-
 ## Working on the tap
 
 - Edit a normal clone of this repo. Never edit brew's copy at
-  `$(brew --repository darth-sid/tap)`.
+  `$(brew --repository darth-sid/tap)`: brew installs from whatever is checked out there.
 - Confirm with the user before pushing to main or opening PRs.
 
 ## Workflows
@@ -53,7 +53,8 @@ Start after the tool's repo has pushed its first tag.
    end
    ```
    Rust: `depends_on "rust" => :build` and `system "cargo", "install", *std_cargo_args`.
-   Don't add `-s -w` to ldflags or write a `bottle do` block.
+   Don't add `-s -w` to ldflags (`std_go_args` already does) or write a `bottle do` block
+   (publish writes it).
 3. Commit as "`<name> 0.1.0 (new formula)`", then test through a throwaway tap cloned from
    this checkout:
    ```sh
@@ -71,12 +72,14 @@ Start after the tool's repo has pushed its first tag.
 5. Verify with `brew update && brew install darth-sid/tap/<name>`; it should pour a bottle.
 
 For later versions, tag + push in the tool's repo. If the bump PR goes red, fix the tool
-and tag a new patch version. Never move or delete a released tag.
+and tag a new patch version. Never move or delete a released tag: the formula's sha256
+pins its tarball.
 
 ## Gotchas
 
-- Don't set `HOMEBREW_NO_INSTALL_FROM_API`.
-- Lint workflows with `brew style`, not plain `actionlint`. Use only `vars.*` names it
-  accepts, such as `BREW_COMMIT_CLIENT_ID`.
-- Document installs by full name: `brew install darth-sid/tap/<name>`.
+- Don't set `HOMEBREW_NO_INSTALL_FROM_API`: it clones all of homebrew-core (>1 GB).
+- Lint workflows with `brew style`, not plain `actionlint`, which lacks Homebrew's config.
+  Use only `vars.*` names it accepts, such as `BREW_COMMIT_CLIENT_ID`.
+- Document installs by full name, `brew install darth-sid/tap/<name>`: short names are
+  refused until the tap is trusted.
 - Before naming a formula, check `brew info --formula <name>` finds nothing.
