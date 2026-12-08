@@ -1,8 +1,8 @@
 class Multitask < Formula
   desc "Manage coding agents in git worktrees and tmux sessions"
   homepage "https://github.com/darth-sid/multitask"
-  url "https://github.com/darth-sid/multitask/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "31fa8447fe4a7ee03b364677ebcae7438c572d339fe767016dd9b432898e9dda"
+  url "https://github.com/darth-sid/multitask/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "9cd65e38a679d65364ae2eee71a1b42a40e113162034aa3c5fa66a74d5f75d80"
   license "MIT"
   head "https://github.com/darth-sid/multitask.git", branch: "main"
 
