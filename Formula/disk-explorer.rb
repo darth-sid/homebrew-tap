@@ -1,8 +1,8 @@
 class DiskExplorer < Formula
   desc "Scan a directory and browse its disk usage as a treemap"
   homepage "https://github.com/darth-sid/disk-explorer"
-  url "https://github.com/darth-sid/disk-explorer/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "5d0dbdc74f88dc72ec463e8b0e56ae10d5b6e8c588cbc556081c24fc2f236ef5"
+  url "https://github.com/darth-sid/disk-explorer/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "37c785002169fd2fda2f36972437d46f8c5105de80b93843d545b7f2fb79914e"
   license "MIT"
   head "https://github.com/darth-sid/disk-explorer.git", branch: "main"
 
