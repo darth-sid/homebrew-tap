@@ -7,10 +7,10 @@ class DiskExplorer < Formula
   head "https://github.com/darth-sid/disk-explorer.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/darth-sid/homebrew-tap/releases/download/disk-explorer-0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c6a733864adf075a3abd466428e73bfb0edc4cb0e4e4942bb0d1120bb3f77bd5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32da1d70828e6afb85a29db60ff51c27ae54209dd952f1beb1eae9bcd9931a9a"
-    sha256 cellar: :any,                 x86_64_linux:  "5cad9c5f77c279450d51728b63c1ca6f7e332ddc048b844224d56f94f240c470"
+    root_url "https://github.com/darth-sid/homebrew-tap/releases/download/disk-explorer-0.1.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8d3b139d6716d7e3fd577bacd8c5b37432a60eb5a8351e94e53ffec0d28791cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "39fe517e325f24de2f8d89d8ed8fbdd567d751f4a2c5552bf3758ef9ded94131"
+    sha256 cellar: :any,                 x86_64_linux:  "4fda91a759c206b1a78a74de8e1fd33d9ac8390456ee4c7bcc6a952e7c12edb8"
   end
 
   depends_on "rust" => :build
